@@ -32,8 +32,7 @@ ActiveAdmin.register Customer do
     end
     f.actions
   end
-
-  config.clear_action_items!
+  
   action_item :edit, only: :show do
     link_to "Edit Customer", edit_admin_customer_path(customer)
   end
