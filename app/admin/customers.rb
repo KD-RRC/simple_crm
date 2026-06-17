@@ -1,6 +1,7 @@
 ActiveAdmin.register Customer do
   permit_params :full_name, :phone_number, :email_address, :notes, :image
-
+  config.action_items.delete_if { |item| item.name == :destroy }
+  
   index do
     selectable_column
     id_column
@@ -32,13 +33,6 @@ ActiveAdmin.register Customer do
     end
     f.actions
   end
-  
-  action_item :edit, only: :show do
-    link_to "Edit Customer", edit_admin_customer_path(customer)
-  end
-  action_item :delete, only: :show do
-    button_to "Delete Customer", admin_customer_path(customer), method: :delete, form: { style: "display:inline" }
-  end
 
   show do
     attributes_table do
@@ -51,6 +45,10 @@ ActiveAdmin.register Customer do
       end
       row :created_at
       row :updated_at
+    end
+
+    panel "Delete this customer" do
+      button_to "Delete Customer", admin_customer_path(customer), method: :delete, form: { style: "display:inline" }
     end
   end
 end
