@@ -1,0 +1,16 @@
+<section class="section">
+  <div class="container">
+    <h1 class="title">Customers Missing an Email Address</h1>
+
+    <div class="buttons mb-4">
+      <%= link_to "All Customers", customers_path, class: "button is-link" %>
+      <%= link_to "Alphabetized View", alphabetized_customers_path, class: "button is-link" %>
+    </div>
+
+    <div class="columns is-multiline">
+      <% @customers.each do |customer| %>
+        <%= render "customer", customer: customer %>
+      <% end %>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+<section class="section">
+  <div class="container">
+    <h1 class="title">Customers (Alphabetized)</h1>
+
+    <div class="buttons mb-4">
+      <%= link_to "All Customers", customers_path, class: "button is-link" %>
+      <%= link_to "Missing Email View", missing_email_customers_path, class: "button is-warning" %>
+    </div>
+
+    <div class="columns is-multiline">
+      <%= render @customers %>
+    </div>
+  </div>
+</section>
