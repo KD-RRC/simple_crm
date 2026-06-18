@@ -1,0 +1,36 @@
+<div class="column is-one-third">
+  <div class="card">
+    <div class="card-image">
+      <figure class="image is-4by3">
+        <% if customer.image.attached? %>
+          <%= image_tag customer.image, alt: customer.full_name, class: "is-rounded" %>
+        <% else %>
+          <%= image_tag "https://bulma.io/assets/images/placeholders/1280x960.png", alt: "No photo available" %>
+        <% end %>
+      </figure>
+    </div>
+
+    <div class="card-content">
+      <div class="media">
+        <div class="media-content">
+          <p class="title is-4"><%= customer.full_name %></p>
+        </div>
+      </div>
+
+      <div class="content">
+        <p>
+          <strong>Phone:</strong> <%= customer.phone_number.presence || "N/A" %><br>
+          <strong>Email:</strong>
+          <% if customer.email_address.present? %>
+            <%= customer.email_address %>
+          <% else %>
+            <span class="has-text-danger has-text-weight-bold">Missing</span>
+          <% end %>
+        </p>
+        <% if customer.notes.present? %>
+          <p><em><%= customer.notes %></em></p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
